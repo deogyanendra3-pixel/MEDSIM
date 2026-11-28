@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}{{ case.title_en }} | MEDSIM{% endblock %}
+{% block content %}
+<article class="case-page">
+  <header class="case-header"><div><p class="eyebrow">{{ case.code }} · {{ case.category }}</p><h1>{% if lang == 'hi' %}{{ case.title_hi|default:case.title_en }}{% elif lang == 'both' %}{{ case.title_en }}{% if case.title_hi %}<span class="hindi">{{ case.title_hi }}</span>{% endif %}{% else %}{{ case.title_en }}{% endif %}</h1></header>
+  <div class="case-layout">
+    <aside class="section-index"><b>Sections</b>{% for section in case.sections.all %}<a href="#section-{{ section.id }}">{{ forloop.counter }}. {% if lang == 'hi' %}{{ section.heading_hi|default:section.heading_en }}{% else %}{{ section.heading_en }}{% endif %}</a>{% endfor %}</aside>
+    <div class="case-content">
+      <div class="snapshot"><div><span>Setting</span><b>{{ case.setting }}</b></div><div><span>Age group</span><b>{{ case.age_group }}</b></div><div><span>Difficulty</span><b>{{ case.difficulty }}</b></div><div><span>Duration</span><b>{{ case.estimated_minutes }} min</b></div></div>
+      {% for section in case.sections.all %}
+      <section class="content-section" id="section-{{ section.id }}"><h2>{% if lang == 'hi' %}{{ section.heading_hi|default:section.heading_en }}{% else %}{{ section.heading_en }}{% endif %}</h2>
+      {% if section.table_data %}
+        <div class="table-wrap"><table>{% for row in section.table_data %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor %}</table></div>
+      {% endif %}
+      {% if lang == 'both' %}<div class="bilingual"><p>{{ section.content_en|linebreaksbr }}</p>{% if section.content_hi %}<p class="hindi">{{ section.content_hi|linebreaksbr }}</p>{% endif %}</div>{% elif lang == 'hi' %}<p class="hindi">{{ section.content_hi|default:section.content_en|linebreaksbr }}</p>{% else %}<p>{{ section.content_en|linebreaksbr }}</p>{% endif %}
+      </section>{% empty %}<section class="content-section"><h2>Case overview</h2><p>{{ case.short_description }}</p></section>{% endfor %}
+      {% if case.source_document %}<div class="source">Source: {{ case.source_document }} · Version: {{ case.source_version|default:"Draft" }}</div>{% endif %}
+    </div>
+  </div>
+</article>
+{% endblock %}

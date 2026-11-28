@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Case Library | MEDSIM{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">Learning library</p><h1>Case Library</h1></div></div>
+<form class="filters" hx-get="{% url 'case_library' %}" hx-target="#case-results" hx-trigger="input changed delay:300ms, change">
+  <input name="q" value="{{ request.GET.q }}" placeholder="Search title, diagnosis or case code">
+  <select name="category"><option value="">All categories</option>{% for category in categories %}<option value="{{ category }}">{{ category }}</option>{% endfor %}</select>
+</form>
+<div id="case-results">{% include 'cases/_library_results.html' %}</div>
+{% endblock %}

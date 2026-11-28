@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Create account | MEDSIM{% endblock %}
+{% block guest %}
+<main class="auth"><section class="auth-brand"><div class="brand-large">MED<span>SIM</span></div><p>Learn • Practise • Analyse</p></section>
+<section class="auth-card"><h1>Create account</h1><form method="post">{% csrf_token %}{{ form.as_p }}<button class="button" type="submit">Create account</button></form><p class="auth-link"><a href="{% url 'login' %}">Already have an account?</a></p></section></main>
+{% endblock %}

@@ -1,0 +1,5 @@
+<div class="case-grid">
+{% for case in cases %}
+<article class="case-card"><div class="case-card-top"><span class="tag">{{ case.category }}</span><span>{{ case.estimated_minutes }} min</span></div><h2>{{ case.title_en }}</h2>{% if case.title_hi %}<p class="hindi">{{ case.title_hi }}</p>{% endif %}<p>{{ case.short_description|truncatewords:24 }}</p><div class="case-meta"><span>{{ case.difficulty }}</span><span>{{ case.age_group }}</span></div><a class="text-link" href="{% url 'case_detail' case.slug %}">Open case →</a></article>
+{% empty %}<div class="empty-panel"><h2>No cases found</h2><p>Try another search or category.</p></div>{% endfor %}
+</div>

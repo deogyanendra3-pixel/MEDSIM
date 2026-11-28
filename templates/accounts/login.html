@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Sign in | MEDSIM{% endblock %}
+{% block guest %}
+<main class="auth">
+  <section class="auth-brand"><div class="brand-large">MED<span>SIM</span></div><p>Community Medicine<br>Learning & Research Platform</p></section>
+  <section class="auth-card"><h1>Welcome back</h1><p>Sign in to continue learning.</p>
+  <form method="post">{% csrf_token %}<label>Username{{ form.username }}</label><label>Password{{ form.password }}</label>{% if form.errors %}<p class="error">Invalid username or password.</p>{% endif %}<button class="button" type="submit">Sign in</button></form>
+  <p class="auth-link">New to MEDSIM? <a href="{% url 'register' %}">Create account</a></p></section>
+</main>
+{% endblock %}

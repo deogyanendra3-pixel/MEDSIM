@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}MEDSIM{% endblock %}</title>
+  <link rel="stylesheet" href="/static/css/app.css">
+  <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+</head>
+<body>
+{% if user.is_authenticated %}
+<aside class="sidebar">
+  <a class="brand" href="{% url 'dashboard' %}"><span>MED</span><b>SIM</b></a>
+  <nav>
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+    <a href="{% url 'case_library' %}">Case Library</a>
+    <a href="{% url 'statistics_lab' %}">Statistics Lab</a>
+    <a href="#">Community Medicine</a>
+    <a href="{% url 'simulation_room' slug='acute-watery-diarrhoea-under-five' %}">AI Simulation</a>
+    <a href="#">Research</a>
+  </nav>
+  <a class="logout" href="{% url 'logout' %}">Sign out</a>
+</aside>
+<div class="shell">
+  <header class="topbar">
+    <button class="menu" aria-label="Open menu">☰</button>
+    <form class="global-search" action="{% url 'case_library' %}">
+      <input name="q" placeholder="Search cases, topics or case code">
+    </form>
+    <div class="top-actions"><a href="?lang=en">EN</a><a href="?lang=hi">हिंदी</a><a href="?lang=both">Both</a><span class="avatar">{{ user.username|first|upper }}</span></div>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+</div>
+{% else %}
+{% block guest %}{% endblock %}
+{% endif %}
+<script src="/static/js/app.js"></script>
+</body>
+</html>

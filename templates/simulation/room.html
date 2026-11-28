@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}AI Simulation | MEDSIM{% endblock %}
+{% block content %}
+<div class="simulation-layout">
+  <aside class="simulation-info"><p class="eyebrow">Virtual patient</p><h1>{{ case.title_en }}</h1><div class="patient-card"><div class="patient-avatar">R</div><div><b>Master Rohan</b><span>Under-five child · Informant: parent</span></div></div><h3>Objectives</h3><ul><li>Assess dehydration</li><li>Explore nutritional history</li><li>Identify social determinants</li><li>Plan safe community care</li></ul></aside>
+  <section class="chat-panel"><header><div><b>AI Virtual Patient</b><span>Educational simulation · source-controlled</span></div></header><div id="chat-messages" class="chat-messages"><div class="message ai">Namaste. I am here with Rohan’s family. What would you like to ask?</div></div><form id="chat-form" class="chat-input"><input name="message" placeholder="Ask about history, symptoms or social context…" required><button type="submit">Send</button></form></section>
+</div>
+{% endblock %}

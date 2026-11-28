@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard | MEDSIM{% endblock %}
+{% block content %}
+<section class="welcome">
+  <div><p class="eyebrow">Community Medicine Learning</p><h1>Namaste, {{ user.username }} <span>नमस्ते</span></h1><p>Continue your learning journey.</p></div>
+  <a class="button" href="{% url 'case_library' %}">Browse cases</a>
+</section>
+<section class="metrics">
+  <article><strong>0</strong><span>Cases studied</span></article>
+  <article><strong>0%</strong><span>Learning progress</span></article>
+  <article><strong>0</strong><span>Quizzes completed</span></article>
+  <article><strong>0</strong><span>Saved notes</span></article>
+</section>
+<div class="dashboard-grid">
+  <section class="panel"><div class="panel-head"><h2>Continue learning</h2><a href="{% url 'case_library' %}">View all</a></div>
+  {% for case in cases %}
+    <article class="continue-card"><div class="case-icon">CM</div><div><span class="tag">{{ case.category }}</span><h3>{{ case.title_en }}</h3><p>{{ case.short_description|truncatewords:18 }}</p></div><a class="icon-link" href="{% url 'case_detail' case.slug %}">→</a></article>
+  {% empty %}<p class="empty">No published cases yet. Add Case 001 in Faculty Admin.</p>{% endfor %}
+  </section>
+  <section class="panel"><div class="panel-head"><h2>Quick tools</h2></div>
+    <a class="tool" href="{% url 'statistics_lab' %}"><b>B.G. Prasad</b><span>SES calculator</span></a>
+    <a class="tool" href="{% url 'statistics_lab' %}"><b>Screening</b><span>Sensitivity & specificity</span></a>
+    <a class="tool" href="{% url 'simulation_room' slug='acute-watery-diarrhoea-under-five' %}"><b>Virtual patient</b><span>Start simulation</span></a>
+  </section>
+</div>
+{% endblock %}
