@@ -1,8 +1,58 @@
 {% extends 'base.html' %}
 {% block title %}AI Simulation | MEDSIM{% endblock %}
 {% block content %}
-<div class="simulation-layout">
-  <aside class="simulation-info"><p class="eyebrow">Virtual patient</p><h1>{{ case.title_en }}</h1><div class="patient-card"><div class="patient-avatar">R</div><div><b>Master Rohan</b><span>Under-five child · Informant: parent</span></div></div><h3>Objectives</h3><ul><li>Assess dehydration</li><li>Explore nutritional history</li><li>Identify social determinants</li><li>Plan safe community care</li></ul></aside>
-  <section class="chat-panel"><header><div><b>AI Virtual Patient</b><span>Educational simulation · source-controlled</span></div></header><div id="chat-messages" class="chat-messages"><div class="message ai">Namaste. I am here with Rohan’s family. What would you like to ask?</div></div><form id="chat-form" class="chat-input"><input name="message" placeholder="Ask about history, symptoms or social context…" required><button type="submit">Send</button></form></section>
+<div class="game-header">
+  <div><p class="eyebrow">Live clinicosocial simulation</p><h1>Rohan Case Challenge</h1></div>
+  <div class="game-status"><span>Phase <b id="phase-name">{{ state.phase }}</b></span><span>Score <b id="score-value">{{ session.score }}</b>/100</span><button id="reset-sim" type="button">Restart</button></div>
+</div>
+<div class="progress-track"><span class="{% if state.phase == 'Interview' %}active{% endif %}">1 Interview</span><span class="{% if state.phase == 'Examination' %}active{% endif %}">2 Examination</span><span class="{% if state.phase == 'Investigations' %}active{% endif %}">3 Investigations</span><span class="{% if state.phase == 'Debrief' %}active{% endif %}">4 Reason & Debrief</span></div>
+<div class="simulation-layout game-layout">
+  <aside class="simulation-info">
+    <div class="patient-card"><div class="patient-avatar">R</div><div><b>Master Rohan</b><span>Male · 2 y 4 m · Day 3</span></div></div>
+    <div class="vital-strip"><article><b>Pulse</b><span>118/min</span></article><article><b>Temp</b><span>100.2 °F</span></article><article><b>RR</b><span>28/min</span></article><article><b>Wt</b><span>9.4 kg</span></article></div>
+    <h3>Case checklist</h3>
+    <div class="checklist">
+      <label><input type="checkbox" {% if state.revealed|length > 0 %}checked{% endif %}> History</label>
+      <label><input type="checkbox" {% if state.exam|length > 0 %}checked{% endif %}> Examination</label>
+      <label><input type="checkbox" {% if state.labs|length > 0 %}checked{% endif %}> Investigations</label>
+      <label><input type="checkbox" {% if state.phase == 'Debrief' %}checked{% endif %}> Reasoning</label>
+    </div>
+    <h3>Objectives</h3>
+    <ul class="objectives"><li>Assess dehydration correctly</li><li>Plan ORS, zinc and feeding</li><li>Calculate SES and nutrition deficit</li><li>Identify environmental and family risks</li></ul>
+  </aside>
+  <section class="chat-panel">
+    <header><div><b>Mother · Mrs Sunita</b><span>Informant: reliable · Ask one question at a time</span></div><span class="live-dot">LIVE</span></header>
+    <div id="chat-messages" class="chat-messages">
+      {% for message in messages %}
+      <div class="message {{ message.role }}">{{ message.message|linebreaksbr }}</div>
+      {% empty %}<div class="message patient">Namaste. I am Rohan’s mother. He has had loose stools for 2 days. What would you like to ask?</div>{% endfor %}
+    </div>
+    <form id="chat-form" class="chat-input"><input name="message" placeholder="Ask about stools, vomiting, fever, food, family, water or immunisation…" required><button type="submit">Ask</button></form>
+  </section>
+  <aside class="action-panel">
+    <h3>Examination</h3>
+    <div class="action-grid">
+      <button class="action-btn" data-action="exam" data-value="general">General condition</button>
+      <button class="action-btn" data-action="exam" data-value="dehydration">Hydration signs</button>
+      <button class="action-btn" data-action="exam" data-value="pallor">Pallor</button>
+      <button class="action-btn" data-action="exam" data-value="anthropometry">Anthropometry</button>
+      <button class="action-btn" data-action="exam" data-value="vitals">Vitals</button>
+      <button class="action-btn" data-action="exam" data-value="abdomen">Abdomen</button>
+      <button class="action-btn" data-action="exam" data-value="respiratory">Chest / breathing</button>
+    </div>
+    <h3>Investigations</h3>
+    <div class="action-grid">
+      <button class="action-btn" data-action="lab" data-value="hb">Haemoglobin</button>
+      <button class="action-btn" data-action="lab" data-value="stool">Stool microscopy</button>
+      <button class="action-btn" data-action="lab" data-value="glucose">Blood glucose</button>
+      <button class="action-btn" data-action="lab" data-value="malaria">Malaria antigen</button>
+    </div>
+    <h3>Clinical reasoning</h3>
+    <form id="reason-form" class="reason-form">
+      <label>Diagnosis<textarea name="diagnosis" required placeholder="State diagnosis and nutritional/dehydration status"></textarea></label>
+      <label>Management plan<textarea name="plan" required placeholder="Include rehydration volume, zinc, feeding, warning signs and follow-up"></textarea></label>
+      <button class="button" type="submit">Submit for debrief</button>
+    </form>
+  </aside>
 </div>
 {% endblock %}

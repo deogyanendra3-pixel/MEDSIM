@@ -10,7 +10,9 @@
       {% for section in case.sections.all %}
       <section class="content-section" id="section-{{ section.id }}"><h2>{% if lang == 'hi' %}{{ section.heading_hi|default:section.heading_en }}{% else %}{{ section.heading_en }}{% endif %}</h2>
       {% if section.table_data %}
-        <div class="table-wrap"><table>{% for row in section.table_data %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor %}</table></div>
+        {% for table in section.table_data %}
+        <div class="table-wrap"><table>{% for row in table %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor %}</table></div>
+        {% endfor %}
       {% endif %}
       {% if lang == 'both' %}<div class="bilingual"><p>{{ section.content_en|linebreaksbr }}</p>{% if section.content_hi %}<p class="hindi">{{ section.content_hi|linebreaksbr }}</p>{% endif %}</div>{% elif lang == 'hi' %}<p class="hindi">{{ section.content_hi|default:section.content_en|linebreaksbr }}</p>{% else %}<p>{{ section.content_en|linebreaksbr }}</p>{% endif %}
       </section>{% empty %}<section class="content-section"><h2>Case overview</h2><p>{{ case.short_description }}</p></section>{% endfor %}

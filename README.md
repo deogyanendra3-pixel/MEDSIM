@@ -32,6 +32,14 @@ Faculty content management is available at `/admin/`.
 - Source-controlled deterministic virtual-patient MVP
 - Django role/profile foundation
 - Demo seeding command
+- Exact source-DOCX import command
+- Interview, examination, investigation and debrief simulation flow
+
+## Import the supplied acute diarrhoea case
+
+```powershell
+python manage.py import_case_docx "C:\Users\Lenovo\Downloads\Clinicosocial_Case_Presentation_Acute_Diarrhoea (1).docx"
+```
 
 ## Case source note
 The acute-diarrhoea `.docx` named in the blueprint was not present in the supplied attachments. The project currently contains a traceable blueprint-aligned seed marked for source verification. Import or revise the exact source in Django Admin to replace it; the reusable section engine requires no template redesign.

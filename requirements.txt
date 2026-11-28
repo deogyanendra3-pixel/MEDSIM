@@ -2,3 +2,4 @@ Django>=6.0,<7.0
 django-htmx>=1.23
 Pillow>=12
 python-dotenv>=1.1
+python-docx>=1.2
